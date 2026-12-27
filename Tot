@@ -1,0 +1,84 @@
+
+-- SIAM DISTRICT HUB
+-- ภาษาไทยทั้งหมด
+-- LocalScript
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "SiamDistrictHub"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.fromOffset(280, 390)
+frame.Position = UDim2.new(0.5, -140, 0.5, -195)
+frame.BackgroundColor3 = Color3.fromRGB(25, 20, 38)
+frame.Parent = gui
+
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 14)
+corner.Parent = frame
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 45)
+title.Text = "💜 ไซแอม ดิสทริกต์ ฮับ"
+title.TextColor3 = Color3.new(1, 1, 1)
+title.BackgroundColor3 = Color3.fromRGB(105, 65, 170)
+title.Parent = frame
+
+local function button(text, y, callback)
+    local b = Instance.new("TextButton")
+    b.Size = UDim2.new(0.88, 0, 0, 38)
+    b.Position = UDim2.new(0.06, 0, 0, y)
+    b.Text = text
+    b.TextColor3 = Color3.new(1, 1, 1)
+    b.BackgroundColor3 = Color3.fromRGB(65, 48, 95)
+    b.Parent = frame
+
+    local c = Instance.new("UICorner")
+    c.CornerRadius = UDim.new(0, 8)
+    c.Parent = b
+
+    b.MouseButton1Click:Connect(callback)
+    return b
+end
+
+local minimized = false
+
+button("🤖 ฟาร์มอัตโนมัติ", 55, function()
+    print("ฟาร์มอัตโนมัติ: ต้องเชื่อมระบบที่เกมอนุญาต")
+end)
+
+button("🚗 ความเร็วรถ 0-290", 100, function()
+    print("เปิดระบบปรับความเร็วรถ")
+end)
+
+button("📍 บันทึกตำแหน่ง", 145, function()
+    print("บันทึกตำแหน่งสำหรับระบบทดสอบ")
+end)
+
+button("🌀 วาร์ปไปตำแหน่ง", 190, function()
+    print("เรียกตำแหน่งที่บันทึกไว้")
+end)
+
+button("🔧 จูนรถ", 235, function()
+    print("เปิดระบบจูนรถ")
+end)
+
+button("🔽 ย่อ / ขยาย เมนู", 280, function()
+    minimized = not minimized
+    for _, v in ipairs(frame:GetChildren()) do
+        if v:IsA("TextButton") then
+            v.Visible = not minimized
+        end
+    end
+    frame.Size = minimized
+        and UDim2.fromOffset(280, 45)
+        or UDim2.fromOffset(280, 390)
+end)
+
+button("❌ ปิดเมนู", 325, function()
+    gui:Destroy()
+end)
